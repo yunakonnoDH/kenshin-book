@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>健診book｜企業向け 歯科健診アプリ（デモ）</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🦷 <strong>健診book</strong><span class="tag">DEMO</span><span class="catch">働く人の歯科健診を、予約から記録まで。</span></div>
+    <div id="whoami" class="whoami"></div>
+  </header>
+  <div class="notice">学習用デモです。実在の個人情報は入力しないでください（データはこのブラウザの中だけに保存されます）。クリニックはすべて架空です。</div>
+
+  <main>
+    <!-- ログイン -->
+    <section id="login" class="panel">
+      <h1>だれとして使いますか？</h1>
+      <p class="sub">デモ用のアカウントを選んでください。立場によって見られる情報が変わります。</p>
+      <div id="loginList" class="user-grid"></div>
+    </section>
+
+    <div id="app" hidden>
+      <nav id="tabs" class="tabs"></nav>
+
+      <!-- さがす・予約 -->
+      <section id="tab-search" class="tab" hidden>
+        <div class="search-grid">
+          <div class="card controls">
+            <h2>健診クリニックをさがす</h2>
+            <fieldset>
+              <legend>どこを中心にさがす？</legend>
+              <label class="radio"><input type="radio" name="mode" value="company" checked> 会社の住所から</label>
+              <label class="radio"><input type="radio" name="mode" value="station"> 最寄り駅から</label>
+              <label class="radio"><input type="radio" name="mode" value="address"> 住所を入力して</label>
+            </fieldset>
+
+            <div id="mode-station" class="mode-box" hidden>
+              <p id="stationCurrent" class="sub"></p>
+              <div class="inline">
+                <input id="stationInput" type="text" placeholder="駅名（例：渋谷）" maxlength="30">
+                <button id="stationBtn" class="btn" type="button">駅を検索</button>
+              </div>
+              <div id="stationCands" class="cands"></div>
+            </div>
+
+            <div id="mode-address" class="mode-box" hidden>
+              <input id="addressInput" type="text" placeholder="例：東京都港区芝公園4-2-8" maxlength="80">
+            </div>
+
+            <label>半径
+              <select id="radius">
+                <option value="5">5 km</option>
+                <option value="10" selected>10 km</option>
+                <option value="15">15 km</option>
+              </select>
+            </label>
+            <label class="check"><input type="checkbox" id="showOsm"> 周辺の未提携の歯科も表示（OpenStreetMap）</label>
+            <button id="searchBtn" class="btn primary" type="button">この条件でさがす</button>
+            <p id="searchMsg" class="msg"></p>
+          </div>
+          <div id="map" class="map"></div>
+        </div>
+        <div id="results"></div>
+        <div id="osmResults"></div>
+      </section>
+
+      <section id="tab-mine" class="tab" hidden></section>
+      <section id="tab-hr" class="tab" hidden></section>
+      <section id="tab-clinic" class="tab" hidden></section>
+      <section id="tab-learn" class="tab" hidden></section>
+      <section id="tab-audit" class="tab" hidden></section>
+    </div>
+  </main>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-body">
+      <button class="modal-close" data-action="closeModal" aria-label="閉じる">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>API：HeartRails Express／国土地理院 住所検索API・地理院タイル／OpenStreetMap Overpass API（いずれもAPIキー不要）</p>
+    <button class="btn small ghost" data-action="resetDemo">デモデータを初期化</button>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
